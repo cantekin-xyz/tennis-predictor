@@ -1,0 +1,31 @@
+# Data: downloaded or licensed, never committed
+data/*
+!data/.gitkeep
+
+# Trained models and backups (tuned hyperparameters are kept)
+models/*
+!models/.gitkeep
+!models/best_params.json
+
+# Large or derived experiment outputs (regenerate with the scripts)
+experiments/oos_preds*.csv
+experiments/pm_linked.csv
+
+# Local tooling
+.claude/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+
+# Local assistant notes
+CLAUDE.md

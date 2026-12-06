@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tennis-predictor"
+version = "1.0.0"
+description = "XGBoost ATP match predictor with out-of-sample market comparisons"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "xgboost>=2.0",
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "scikit-learn>=1.4",
+    "matplotlib>=3.8",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+app = ["streamlit>=1.35"]
+experiments = ["openpyxl>=3.1"]          # reads tennis-data.co.uk .xlsx odds files
+tune = ["optuna>=3.0"]
+dev = ["pytest>=7.4", "pyflakes>=3.0"]
+
+[project.scripts]
+tennis-predictor = "tennis_predictor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

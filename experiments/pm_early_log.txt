@@ -1,0 +1,50 @@
+linked markets: 5983; split at 2026-06-15 -> first 2991, second 2992
+
+=== Test A: is the early price less accurate than the close? (all rows with a price) ===
+T-24h n= 3715  ll early 0.6038  ll close 0.5868  diff +0.0170 [+0.0117, +0.0224]  median |drift| 0.025
+T-12h n= 5788  ll early 0.5940  ll close 0.5862  diff +0.0078 [+0.0047, +0.0113]  median |drift| 0.020
+T- 6h n= 5939  ll early 0.5885  ll close 0.5851  diff +0.0034 [+0.0014, +0.0055]  median |drift| 0.010
+
+=== Test B: stack logistic(logit pm_L, logit model), fit on first half, scored on second ===
+T-24h coef pm 0.767 model 0.473  second-half ll: pm_L 0.6134  stack 0.6161  close 0.5976  (n=1786)
+T-12h coef pm 0.940 model 0.264  second-half ll: pm_L 0.6017  stack 0.6037  close 0.5956  (n=2889)
+T- 6h coef pm 1.089 model 0.068  second-half ll: pm_L 0.5989  stack 0.5997  close 0.5948  (n=2972)
+
+=== Test C selection (first half, in-sample) ===
+ L    k   n     clv  settle
+24 0.01 657  0.0144  0.0359
+24 0.02 482  0.0254  0.0462
+24 0.03 320  0.0390  0.0466
+24 0.05 150  0.0763  0.0605
+12 0.01 482  0.0003  0.0295
+12 0.02 250  0.0190  0.0475
+12 0.03 119  0.0406  0.0714
+12 0.05  28  0.1021  0.1825
+ 6 0.01 764 -0.0124  0.0115
+ 6 0.02 190 -0.0138  0.0044
+ 6 0.03   4 -0.0168  0.2857
+ 6 0.05   0     NaN     NaN
+chosen: L=24h, k=0.05
+
+=== Test C one-shot score (second half) ===
+pre-registered spread: n=150  mean CLV +0.0344 [+0.0142, +0.0548]  mean settle +0.0305 [-0.0440, +0.1035]  (per $1 share; long share 21%)
+   challenger: n=106 CLV +0.0510 settle +0.0135
+   tour: n=44 CLV -0.0055 settle +0.0716
+p75 spread (sensitivity): n=63  mean CLV +0.0748 [+0.0315, +0.1188]  mean settle +0.1487 [+0.0518, +0.2461]  (per $1 share; long share 24%)
+
+PRE-REGISTERED RESULT: FAIL
+
+=== Info only: every (L, k) on the second half, pre-registered spread ===
+ L    k   n     clv  settle
+24 0.01 615 -0.0099 -0.0229
+24 0.02 449 -0.0057 -0.0134
+24 0.03 316  0.0047  0.0113
+24 0.05 150  0.0344  0.0305
+12 0.01 517 -0.0160 -0.0130
+12 0.02 270 -0.0089 -0.0173
+12 0.03 130  0.0022  0.0202
+12 0.05  28  0.0368 -0.0385
+ 6 0.01 784 -0.0166 -0.0036
+ 6 0.02 205 -0.0147 -0.0159
+ 6 0.03   6 -0.0208 -0.0775
+ 6 0.05   0     NaN     NaN
